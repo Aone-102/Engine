@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#07090c" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<title>엔진 시뮬레이터</title>
+<link rel="icon" href="data:," />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <div class="brand"><span class="dot"></span><span class="word">ENGINE<em>SIM</em></span></div>
+    <div class="engines" id="engines"></div>
+  </header>
+
+  <main>
+    <section class="stage panel">
+      <canvas id="engineCanvas"></canvas>
+      <div class="stage-hud">
+        <span id="engineName">—</span>
+        <span class="sep"></span>
+        <span id="engineSub">—</span>
+      </div>
+      <div class="stage-foot"><span id="layoutTag"></span></div>
+    </section>
+
+    <aside class="cluster">
+      <div class="panel tach-wrap">
+        <canvas id="tachCanvas"></canvas>
+      </div>
+
+      <div class="panel readouts">
+        <div class="speed"><span id="speedVal">0</span><em>km/h</em></div>
+        <div class="gear" id="gearVal">N</div>
+      </div>
+
+      <div class="panel stats">
+        <div><label>RPM</label><b id="rpmVal">0</b></div>
+        <div><label>부스트</label><b id="boostVal">0.0<small>bar</small></b></div>
+        <div><label>토크</label><b id="tqVal">0<small>Nm</small></b></div>
+        <div><label>출력</label><b id="hpVal">0<small>ps</small></b></div>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="controls panel">
+    <div class="toolbar">
+      <button id="ignition" class="btn ignition">시동</button>
+      <button id="autoBtn" class="btn toggle on" title="자동 변속">자동</button>
+      <div class="shift">
+        <button id="shiftUp" class="btn shift-btn" title="변속 업">▲</button>
+        <button id="shiftDown" class="btn shift-btn" title="변속 다운">▼</button>
+      </div>
+      <button id="muteBtn" class="btn mute" aria-label="소리 켜기/끄기">🔊</button>
+      <label class="vol"><span>볼륨</span><input id="volRange" type="range" min="0" max="100" value="70" /></label>
+      <span class="hint">W / SPACE 액셀 · S 브레이크 · ↑ ↓ 변속 · R 시동</span>
+    </div>
+
+    <div class="pedals">
+      <button id="brake" class="pedal brake"><span>브레이크</span><i></i></button>
+      <button id="accel" class="pedal accel"><span>액셀</span><i></i></button>
+    </div>
+  </footer>
+
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
